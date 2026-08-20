@@ -154,9 +154,6 @@ bool isColorMatch(const cv::Vec4b& current, const cv::Vec4b& target) {
             std::abs(current[2] - target[2]) <= COLOR_TOLERANCE);  // Red
 }
 
-// ==========================================
-// ОКОННАЯ ПРОЦЕДУРА (WinAPI)
-// ==========================================
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
     switch (uMsg) {
     case WM_TIMER: {
@@ -241,7 +238,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     ShowWindow(GetConsoleWindow(), SW_HIDE);
     const wchar_t CLASS_NAME[] = L"TimerDow";
     WNDCLASSEXW wc = { };
-    wc.cbSize        = sizeof(WNDCLASSEXW); // Обязательное поле для WNDCLASSEXW
+    wc.cbSize        = sizeof(WNDCLASSEXW);
     wc.style         = CS_HREDRAW | CS_VREDRAW;
     wc.lpfnWndProc   = WindowProc;
     wc.hInstance     = hInstance;
@@ -264,7 +261,6 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     SetLayeredWindowAttributes(hwnd, RGB(0, 0, 0), 0, LWA_COLORKEY);
     ShowWindow(hwnd, nCmdShow);
 
-    // Проверка кадра и обновление оверлея каждые 30 мс (~33 FPS)
     SetTimer(hwnd, TIMER_ID, 30, NULL);
 
     // Ctrl + Shift + Б / ,
